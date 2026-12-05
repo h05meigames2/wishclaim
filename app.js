@@ -1,4 +1,4 @@
-// WishClaim front-end — plain JS, no framework.
+// WishClaim front-end , plain JS, no framework.
 // Secrecy model (mirrors the API):
 //   - The browser that created a list holds its manageToken in localStorage
 //     ("wc.manage.<id>") and is treated as the OWNER: it never sees claim state.
@@ -59,20 +59,20 @@ function addItemRow() {
   name.type = "text";
   name.className = "r-name";
   name.maxLength = 80;
-  name.placeholder = "Item name — e.g. A really warm scarf";
+  name.placeholder = "Item name , e.g. A really warm scarf";
   name.required = true;
 
   const note = document.createElement("input");
   note.type = "text";
   note.className = "r-note";
   note.maxLength = 200;
-  note.placeholder = "Note (optional) — size, colour, hints…";
+  note.placeholder = "Note (optional) , size, colour, hints…";
 
   const link = document.createElement("input");
   link.type = "url";
   link.className = "r-link";
   link.maxLength = 500;
-  link.placeholder = "Link (optional) — https://…";
+  link.placeholder = "Link (optional) , https://…";
 
   const remove = document.createElement("button");
   remove.type = "button";
@@ -219,7 +219,7 @@ async function mutate(listId, action, itemId, btn) {
   } catch (e) {
     err.textContent = e.message;
     btn.disabled = false;
-    // Someone else may have claimed it first — refresh to show the truth.
+    // Someone else may have claimed it first , refresh to show the truth.
     loadList(listId).catch(() => {});
   }
 }

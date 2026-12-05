@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WishClaim — Wishlists with secret claims</title>
+<title>WishClaim: Wishlists with secret claims</title>
 <meta name="description" content="Create a family wishlist, share one link, and let everyone claim gifts in secret. No duplicates, no spoilers.">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -11,7 +11,7 @@
 <header class="site-header">
   <div class="logo">🎁</div>
   <h1>WishClaim</h1>
-  <p class="tagline">One wishlist link for the whole family.<br>Claims stay secret, so gifts never duplicate — and never spoil the surprise.</p>
+  <p class="tagline">One wishlist link for the whole family.<br>Claims stay secret, so gifts never duplicate , and never spoil the surprise.</p>
 </header>
 
 <main>
@@ -36,7 +36,7 @@
 
       <button type="submit" class="btn btn-primary btn-big">Create wishlist &amp; get my share link</button>
       <p class="hint">🔒 How the secret works: people you share the link with can claim an item
-      (“I’ve got this one!”). <strong>You, the list owner, never see what’s claimed</strong> —
+      (“I’ve got this one!”). <strong>You, the list owner, never see what’s claimed</strong>,
       everyone else sees a “Claimed” badge so nobody buys the same gift twice.</p>
       <p id="createError" class="error" role="alert"></p>
     </form>
@@ -53,8 +53,8 @@
         <input id="shareLink" type="text" readonly>
         <button type="button" id="copyBtn" class="btn btn-ghost">Copy</button>
       </div>
-      <p class="hint" id="ownerHint" hidden>✨ This is your list. Claimed items stay hidden from you on purpose — no spoilers!</p>
-      <p class="hint" id="visitorHint" hidden>Tap <strong>Claim</strong> on the gift you’ll buy. The list owner can’t see it — only other visitors can, so gifts don’t duplicate.</p>
+      <p class="hint" id="ownerHint" hidden>✨ This is your list. Claimed items stay hidden from you on purpose , no spoilers!</p>
+      <p class="hint" id="visitorHint" hidden>Tap <strong>Claim</strong> on the gift you’ll buy. The list owner can’t see it , only other visitors can, so gifts don’t duplicate.</p>
     </div>
 
     <ul id="itemsList" class="items"></ul>
@@ -65,7 +65,7 @@
       <label>Item name
         <input id="aName" type="text" maxlength="80" placeholder="e.g. A really warm scarf" required>
       </label>
-      <label>Note <span class="optional">(optional — size, colour, where to find it…)</span>
+      <label>Note <span class="optional">(optional , size, colour, where to find it…)</span>
         <input id="aNote" type="text" maxlength="200" placeholder="e.g. Burgundy, size M">
       </label>
       <label>Link <span class="optional">(optional)</span>
