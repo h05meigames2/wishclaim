@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WishClaim — Wishlists with secret claims</title>
+<meta name="description" content="Create a family wishlist, share one link, and let everyone claim gifts in secret. No duplicates, no spoilers.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="logo">🎁</div>
+  <h1>WishClaim</h1>
+  <p class="tagline">One wishlist link for the whole family.<br>Claims stay secret, so gifts never duplicate — and never spoil the surprise.</p>
+</header>
+
+<main>
+  <!-- ============ CREATE VIEW ============ -->
+  <section id="createView" class="card" hidden>
+    <h2>Start a wishlist</h2>
+    <form id="createForm">
+      <label>
+        List title
+        <input id="fTitle" type="text" maxlength="80" placeholder="e.g. The Hartley Family Christmas 2026" required>
+      </label>
+      <label>
+        Your name
+        <input id="fOwner" type="text" maxlength="40" placeholder="e.g. Maya" required>
+      </label>
+
+      <fieldset>
+        <legend>What are you wishing for?</legend>
+        <div id="itemsRows"></div>
+        <button type="button" id="addRowBtn" class="btn btn-ghost">＋ Add another item</button>
+      </fieldset>
+
+      <button type="submit" class="btn btn-primary btn-big">Create wishlist &amp; get my share link</button>
+      <p class="hint">🔒 How the secret works: people you share the link with can claim an item
+      (“I’ve got this one!”). <strong>You, the list owner, never see what’s claimed</strong> —
+      everyone else sees a “Claimed” badge so nobody buys the same gift twice.</p>
+      <p id="createError" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- ============ LIST VIEW ============ -->
+  <section id="listView" class="card" hidden>
+    <h2 id="listTitle"></h2>
+    <p class="owner-line">Wishlist by <span id="listOwner"></span></p>
+
+    <div class="share-box">
+      <label for="shareLink">Share this link with your gift-givers:</label>
+      <div class="share-row">
+        <input id="shareLink" type="text" readonly>
+        <button type="button" id="copyBtn" class="btn btn-ghost">Copy</button>
+      </div>
+      <p class="hint" id="ownerHint" hidden>✨ This is your list. Claimed items stay hidden from you on purpose — no spoilers!</p>
+      <p class="hint" id="visitorHint" hidden>Tap <strong>Claim</strong> on the gift you’ll buy. The list owner can’t see it — only other visitors can, so gifts don’t duplicate.</p>
+    </div>
+
+    <ul id="itemsList" class="items"></ul>
+    <p id="listError" class="error" role="alert"></p>
+
+    <form id="addItemForm" class="add-item" hidden>
+      <h3>Add another wish</h3>
+      <label>Item name
+        <input id="aName" type="text" maxlength="80" placeholder="e.g. A really warm scarf" required>
+      </label>
+      <label>Note <span class="optional">(optional — size, colour, where to find it…)</span>
+        <input id="aNote" type="text" maxlength="200" placeholder="e.g. Burgundy, size M">
+      </label>
+      <label>Link <span class="optional">(optional)</span>
+        <input id="aLink" type="url" maxlength="500" placeholder="https://…">
+      </label>
+      <button type="submit" class="btn btn-primary">Add item</button>
+      <p id="addError" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <section id="notFoundView" class="card" hidden>
+    <h2>We couldn’t find that wishlist</h2>
+    <p>The link may be incomplete or the list may have been removed.</p>
+    <p><a href="/">Create a new wishlist →</a></p>
+  </section>
+</main>
+
+<footer>
+  <p>Built for Netlify Unwrapped · Powered by Netlify Functions + Netlify Blobs</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
